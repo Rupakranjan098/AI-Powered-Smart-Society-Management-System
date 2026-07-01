@@ -1,0 +1,114 @@
+@baseUrl = http://localhost:8000/api
+@token = {{login.response.body.data.token}}
+
+### Resident Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "resident1@society.com",
+    "password": "password"
+}
+
+### Get Resident Me
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Get Announcements
+GET {{baseUrl}}/announcements
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Create Complaint
+POST {{baseUrl}}/complaints
+Authorization: Bearer {{token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "category": "plumbing",
+    "priority": "high",
+    "description": "Pipe is leaking in the kitchen."
+}
+
+### Approve Visitor
+POST {{baseUrl}}/visitors/1/approve
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### -------------------------------------------
+### Admin Login
+# @name adminLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "admin@society.com",
+    "password": "password"
+}
+
+### Get Admin Dashboard
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{adminLogin.response.body.data.token}}
+Accept: application/json
+
+### Assign Complaint
+POST {{baseUrl}}/admin/complaints/1/assign
+Authorization: Bearer {{adminLogin.response.body.data.token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "worker_id": 4 
+}
+
+### -------------------------------------------
+### Security Login
+# @name securityLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "security1@society.com",
+    "password": "password"
+}
+
+### Log Visitor
+POST {{baseUrl}}/security/visitors
+Authorization: Bearer {{securityLogin.response.body.data.token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "flat_id": 1,
+    "visitor_name": "Swiggy Delivery",
+    "type": "delivery",
+    "platform": "swiggy"
+}
+
+### -------------------------------------------
+### Worker Login
+# @name workerLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "plumber@society.com",
+    "password": "password"
+}
+
+### Update Task Status
+POST {{baseUrl}}/worker/tasks/1/status
+Authorization: Bearer {{workerLogin.response.body.data.token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "status": "completed"
+}
